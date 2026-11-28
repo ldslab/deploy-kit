@@ -19,7 +19,9 @@ Adopting the kit is how the other four get all of that at once.
 | `lockstep-check/` | composite action: a shared-kernel pin must equal the latest release |
 | `blue-green/` | composite action: roll into standby, gate, switch Caddy, write the summary |
 | `rollback/` | composite action: switch traffic back to the warm reserve, from the Actions tab |
-| `test/` | the harness, its stubs, and one profile per profile *shape* |
+| `scripts/` | `sync-repo-settings.sh`, `pr-check.sh`, `cut-release.sh` and ruleset policy template |
+| `docs/` | `workflow-and-releases.md` — branching, PR, and SemVer release standard |
+| `test/` | the test runner, its stubs, and one profile per profile *shape* |
 | `service.conf.example` | the profile a service repository copies and fills in |
 
 They are composite actions, not reusable workflows, on purpose. A composite action runs as steps
