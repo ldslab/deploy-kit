@@ -9,6 +9,10 @@ on:
     branches: [main]
     paths-ignore:
       - '**.md'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**.md'
 
 concurrency:
   group: self-test-${{ github.ref }}
@@ -41,7 +45,7 @@ jobs:
           # -x обязателен: скрипты подключают lib.sh, а lib.sh — профиль. Без обхода
           # source-директив shellcheck не видит ни функций, ни переменных профиля и
           # заваливает прогон ложными SC2154.
-          shellcheck -x -S warning lib/*.sh test/run.sh test/matrix.sh test/stub/*
+          shellcheck -x -S warning lib/*.sh scripts/*.sh test/run.sh test/matrix.sh test/stub/*
 
       # A composite action's manifest is only validated when something calls it, and the classic
       # mistake — a `run` step with no `shell` — fails at that point, on the production host,
